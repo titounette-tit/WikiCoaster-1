@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Parcs{% endblock %}
+
+{% block body %}
+<div class="flex justify-between items-center my-4">
+    <h1 class="text-2xl font-bold">Parcs</h1>
+    <a class="btn btn-neutral" href="{{ path('app_park_new') }}"><i class="bi bi-plus-lg"></i> Nouveau parc</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Pays</th>
+            <th>Ouverture</th>
+            <th>Coasters</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for park in parks %}
+        <tr>
+            <td><strong>{{ park.name }}</strong></td>
+            <td>{{ park.country|country_name }}</td>
+            <td>{{ park.openingYear }}</td>
+            {# Défi : nombre de coasters du parc (COUNT grâce au fetch EXTRA_LAZY) #}
+            <td><span class="badge badge-primary">{{ park.coasters|length }}</span></td>
+            <td>
+                <a href="{{ path('app_park_show', {'id': park.id}) }}" class="btn btn-sm">Voir</a>
+                <a href="{{ path('app_park_edit', {'id': park.id}) }}" class="btn btn-sm">Modifier</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="5">Aucun parc</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

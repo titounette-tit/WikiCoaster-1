@@ -1,14 +1,46 @@
 {% extends "base.html.twig" %}
 
+{% block title %}Coasters{% endblock %}
+
 {% block body %}
-<div class="flex justify-end my-4">
-    <a class="btn btn-neutral" href="{{ path('app_coaster_add') }}">Nouveau coaster</a>
+<div class="flex justify-between items-center my-4">
+    <h1 class="text-2xl font-bold">Coasters</h1>
+    {% if is_granted('ROLE_USER') %}
+        <a class="btn btn-neutral" href="{{ path('app_coaster_add') }}"><i class="bi bi-plus-lg"></i> Nouveau coaster</a>
+    {% endif %}
 </div>
+
+{# Formulaire de filtre (GET) #}
+<form method="get" class="flex flex-wrap items-end gap-2 mb-4">
+    <label class="select">
+        <span class="label">Parc</span>
+        <select name="park">
+            <option value="">Tous les parcs</option>
+            {% for park in parks %}
+                <option value="{{ park.id }}"{% if app.request.query.get('park') == park.id %} selected{% endif %}>{{ park.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label class="select">
+        <span class="label">Catégorie</span>
+        <select name="category">
+            <option value="">Toutes les catégories</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}"{% if app.request.query.get('category') == category.id %} selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-funnel"></i> Filtrer</button>
+    <a href="{{ path('app_coaster_index') }}" class="btn btn-ghost">Réinitialiser</a>
+</form>
+
 <div>
     <table class="table">
         <thead>
             <tr>
                 <th>Nom</th>
+                <th>Parc</th>
+                <th>Catégories</th>
                 <th>Long.</th>
                 <th>Haut. Max.</th>
                 <th>Vit. Max.</th>
@@ -17,18 +49,39 @@
         </thead>
 
         <tbody>
-            {%  for coaster in coasters %}
+            {% for coaster in coasters %}
             <tr>
-                <td><strong>{{  coaster.name }}</strong></td>
-                <td>{{  coaster.length }}</td>
-                <td>{{  coaster.maxHeight }}</td>
-                <td>{{  coaster.maxSpeed }}</td>
                 <td>
-                    <a href="{{ path('app_coaster_edit', { id: coaster.id }) }}" class="btn btn-sm">Modifier</a>
+                    <a href="{{ path('app_coaster_show', { id: coaster.id }) }}" class="link link-hover"><strong>{{ coaster.name }}</strong></a>
+                    {% if not coaster.published %}<span class="badge badge-warning badge-sm">Non publié</span>{% endif %}
+                </td>
+                <td>{{ coaster.park }}</td>
+                <td>
+                    {% for category in coaster.categories %}
+                        <span class="badge text-white" style="background-color: {{ category.color }}">{{ category.name }}</span>
+                    {% endfor %}
+                </td>
+                <td>{{ coaster.length }}</td>
+                <td>{{ coaster.maxHeight }}</td>
+                <td>{{ coaster.maxSpeed }}</td>
+                <td>
+                    {% if is_granted('ROLE_USER') %}
+                        {# Le voter vérifie que l'utilisateur est l'auteur ou un admin #}
+                        {% if is_granted('COASTER_EDIT', coaster) %}
+                            <a href="{{ path('app_coaster_edit', { id: coaster.id }) }}" class="btn btn-sm"><i class="bi bi-pencil"></i> Modifier</a>
+                            {{ include('coaster/_delete_form.html.twig') }}
+                        {% endif %}
+                    {% endif %}
                 </td>
             </tr>
-            {%  endfor %}
+            {% else %}
+            <tr>
+                <td colspan="7">Aucun coaster</td>
+            </tr>
+            {% endfor %}
         </tbody>
     </table>
 </div>
+
+{% include "utils/_pagination.html.twig" with {'route': 'app_coaster_index'} %}
 {% endblock %}

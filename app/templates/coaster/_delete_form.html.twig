@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_coaster_delete', {'id': coaster.id}) }}" onsubmit="return confirm('Voulez-vous vraiment supprimer ce coaster ?');" class="inline">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ coaster.id) }}">
+    <button class="btn btn-sm btn-error"><i class="bi bi-trash"></i> Supprimer</button>
+</form>

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "bootstrap-icons/font/bootstrap-icons.css";
 @source "./../../templates";
 @plugin "daisyui"; 
 @source "./../../vendor/symfony/twig-bridge/Resources/views/Form/daisyui_5_layout.html.twig";

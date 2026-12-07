@@ -2,7 +2,7 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
+        <title>{% block title %}Wiki Coaster{% endblock %}</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
@@ -23,6 +23,25 @@
     <main class="flex flex-nowrap h-[100vh]">
         <div class="flex flex-col shrink-0 shadow w-[240px] bg-base-200">
             <div class="py-2 bg-primary text-center text-white">Wiki Coaster</div>
+            {% set route = app.request.attributes.get('_route') %}
+            <ul class="menu w-full">
+                <li><a href="{{ path('app_base_home') }}" class="{{ route == 'app_base_home' ? 'menu-active' }}"><i class="bi bi-house"></i> Accueil</a></li>
+                <li><a href="{{ path('app_coaster_index') }}" class="{{ route starts with 'app_coaster' ? 'menu-active' }}"><i class="bi bi-train-front"></i> Coasters</a></li>
+                <li><a href="{{ path('app_park_index') }}" class="{{ route starts with 'app_park' ? 'menu-active' }}"><i class="bi bi-tree"></i> Parcs</a></li>
+                <li><a href="{{ path('app_category_index') }}" class="{{ route starts with 'app_category' ? 'menu-active' }}"><i class="bi bi-tags"></i> Catégories</a></li>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <li><a href="{{ path('app_user_index') }}" class="{{ route starts with 'app_user' ? 'menu-active' }}"><i class="bi bi-people"></i> Utilisateurs</a></li>
+                {% endif %}
+            </ul>
+            <ul class="menu w-full mt-auto">
+                {% if app.user %}
+                    <li class="menu-title"><span><i class="bi bi-person-circle"></i> {{ app.user.userIdentifier }}</span></li>
+                    <li><a href="{{ path('app_logout') }}"><i class="bi bi-box-arrow-right"></i> Déconnexion</a></li>
+                {% else %}
+                    <li><a href="{{ path('app_login') }}" class="{{ route == 'app_login' ? 'menu-active' }}"><i class="bi bi-box-arrow-in-right"></i> Connexion</a></li>
+                    <li><a href="{{ path('app_register') }}" class="{{ route == 'app_register' ? 'menu-active' }}"><i class="bi bi-person-plus"></i> Inscription</a></li>
+                {% endif %}
+            </ul>
         </div>
         <div class="p-4 flex-grow-1">
             <div class="bg-base-200 p-2 rounded-xs border-base-300">

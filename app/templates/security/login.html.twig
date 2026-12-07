@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+    <form method="post" class="max-w-md">
+        {% if error %}
+            <div class="alert alert-error mb-4">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+
+        {% if app.user %}
+            <div class="alert alert-info mb-4">
+                Vous êtes connecté en tant que {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}" class="link">Déconnexion</a>
+            </div>
+        {% endif %}
+
+        <h1 class="text-2xl font-bold mb-4">Connexion</h1>
+        <fieldset class="fieldset">
+            <label for="username" class="label">Nom d'utilisateur</label>
+            <input type="text" value="{{ last_username }}" name="_username" id="username" class="input w-full" autocomplete="username" required autofocus>
+            <label for="password" class="label">Mot de passe</label>
+            <input type="password" name="_password" id="password" class="input w-full" autocomplete="current-password" required>
+        </fieldset>
+        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+        <button class="btn btn-primary mt-4" type="submit">
+            Se connecter
+        </button>
+        <p class="mt-4">Pas encore de compte ? <a href="{{ path('app_register') }}" class="link">Inscrivez-vous</a></p>
+    </form>
+{% endblock %}

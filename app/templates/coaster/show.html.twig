@@ -1,0 +1,37 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ coaster.name }}{% endblock %}
+
+{% block body %}
+<h1 class="text-2xl font-bold mb-4">
+    {{ coaster.name }}
+    {% if not coaster.published %}<span class="badge badge-warning">Non publié</span>{% endif %}
+</h1>
+
+<table class="table">
+    <tbody>
+        <tr><th>Parc</th><td>{{ coaster.park }}</td></tr>
+        <tr>
+            <th>Catégories</th>
+            <td>
+                {% for category in coaster.categories %}
+                    <span class="badge text-white" style="background-color: {{ category.color }}">{{ category.name }}</span>
+                {% endfor %}
+            </td>
+        </tr>
+        <tr><th>Longueur</th><td>{{ coaster.length }} m</td></tr>
+        <tr><th>Hauteur max.</th><td>{{ coaster.maxHeight }} m</td></tr>
+        <tr><th>Vitesse max.</th><td>{{ coaster.maxSpeed }} km/h</td></tr>
+        <tr><th>En fonctionnement</th><td>{{ coaster.operating ? 'Oui' : 'Non' }}</td></tr>
+        <tr><th>Auteur</th><td>{{ coaster.author ?? 'Inconnu' }}</td></tr>
+    </tbody>
+</table>
+
+<div class="flex gap-2 mt-4">
+    <a href="{{ path('app_coaster_index') }}" class="btn btn-ghost"><i class="bi bi-arrow-left"></i> Retour à la liste</a>
+    {% if is_granted('COASTER_EDIT', coaster) %}
+        <a href="{{ path('app_coaster_edit', { id: coaster.id }) }}" class="btn"><i class="bi bi-pencil"></i> Modifier</a>
+        {{ include('coaster/_delete_form.html.twig') }}
+    {% endif %}
+</div>
+{% endblock %}

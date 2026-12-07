@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Utilisateurs{% endblock %}
+
+{% block body %}
+<div class="flex justify-between items-center my-4">
+    <h1 class="text-2xl font-bold">Utilisateurs</h1>
+    <a class="btn btn-neutral" href="{{ path('app_user_new') }}"><i class="bi bi-plus-lg"></i> Nouvel utilisateur</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nom d'utilisateur</th>
+            <th>Email</th>
+            <th>Rôles</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for user in users %}
+        <tr>
+            <td><strong>{{ user.username }}</strong></td>
+            <td>{{ user.email }}</td>
+            <td>
+                {% for role in user.roles %}
+                    <span class="badge {{ role == 'ROLE_ADMIN' ? 'badge-error' : 'badge-ghost' }}">{{ role }}</span>
+                {% endfor %}
+            </td>
+            <td>
+                <a href="{{ path('app_user_show', {'id': user.id}) }}" class="btn btn-sm">Voir</a>
+                <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-sm">Modifier</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="4">Aucun utilisateur</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

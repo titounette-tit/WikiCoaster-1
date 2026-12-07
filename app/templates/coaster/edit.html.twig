@@ -1,11 +1,18 @@
 {% extends "base.html.twig" %}
 
+{% block title %}Modifier {{ coaster.name }}{% endblock %}
+
 {% block body %}
+<h1 class="text-2xl font-bold mb-4">Modifier {{ coaster.name }}</h1>
 
 {{ form_start(coasterForm) }}
 {{ form_widget(coasterForm) }}
 {# Bouton HTML submit #}
-<button type="submit" class="btn btn-primary">Enregistrer</button>
+<button type="submit" class="btn btn-primary mt-4">Enregistrer</button>
 {{ form_end(coasterForm) }}
 
+<div class="flex gap-2 mt-4">
+    <a href="{{ path('app_coaster_index') }}" class="btn btn-ghost"><i class="bi bi-arrow-left"></i> Retour à la liste</a>
+    {{ include('coaster/_delete_form.html.twig') }}
+</div>
 {% endblock %}
